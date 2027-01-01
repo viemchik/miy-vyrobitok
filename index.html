@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Виробіток">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Мій виробіток</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#151f30; --panel2:#202c40; --text:#f4f7fb; --muted:#9aa9bd; --green:#39c982; --red:#ff7373; --line:#2a3a50; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:linear-gradient(160deg,#101a2b,#080d17 70%); color:var(--text); min-height:100vh; padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)); }
+    main { max-width:520px; margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:18px 2px 14px; }
+    h1 { font-size:23px; margin:0; letter-spacing:-.5px; }
+    .date { color:var(--muted); font-size:13px; margin-top:5px; }
+    .pill { font-size:12px; color:#a7f3ce; background:#153b30; padding:7px 10px; border-radius:999px; }
+    .card { background:rgba(21,31,48,.96); border:1px solid var(--line); border-radius:22px; padding:20px; margin:12px 0; box-shadow:0 12px 32px #0003; }
+    .total-label { text-align:center; color:var(--muted); font-size:14px; }
+    .total { text-align:center; font-size:72px; line-height:1.1; font-weight:750; letter-spacing:-3px; margin:8px 0 18px; font-variant-numeric:tabular-nums; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    button { border:0; border-radius:16px; min-height:68px; color:var(--text); font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
+    button:active { transform:scale(.98); filter:brightness(1.12); }
+    .add { background:#174d3a; border:1px solid #267957; font-size:25px; }
+    .minor { background:var(--panel2); border:1px solid #34465f; font-size:20px; min-height:58px; }
+    .minus { color:#ffb2b2; }
+    .custom-row { display:flex; gap:9px; margin-top:10px; }
+    input { min-width:0; flex:1; background:#0e1726; border:1px solid #34465f; border-radius:14px; color:var(--text); padding:0 14px; font:inherit; font-size:17px; }
+    .custom-btn { background:#256c4d; min-width:112px; min-height:54px; }
+    .section-title { font-size:16px; font-weight:700; margin:0 0 13px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .stat { background:var(--panel2); border-radius:14px; padding:13px; }
+    .stat strong { display:block; font-size:23px; font-variant-numeric:tabular-nums; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .actions { display:flex; gap:9px; margin-top:14px; }
+    .actions button { min-height:48px; font-size:14px; flex:1; }
+    .finish { background:#25354b; border:1px solid #405571; }
+    .undo { background:transparent; border:1px solid #405571; color:var(--muted); }
+    .tabs { display:flex; gap:8px; margin:14px 0; }
+    .tab { min-height:43px; flex:1; background:transparent; border:1px solid var(--line); color:var(--muted); font-size:14px; }
+    .tab.active { background:#20334a; color:var(--text); border-color:#52708f; }
+    .history-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+    .history-row:last-child { border-bottom:0; }
+    .history-date { font-weight:600; }
+    .history-sub { color:var(--muted); font-size:12px; margin-top:3px; }
+    .history-count { font-weight:750; font-size:20px; font-variant-numeric:tabular-nums; }
+    .small-btn { min-height:36px; padding:0 11px; background:#27364a; font-size:12px; border-radius:10px; }
+    .empty { color:var(--muted); text-align:center; padding:20px 4px; font-size:14px; }
+    .note { color:var(--muted); font-size:12px; line-height:1.45; margin:12px 3px 0; }
+    .toast { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#e8fff3; color:#103b29; padding:11px 16px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .2s; white-space:nowrap; }
+    .toast.show { opacity:1; }
+    .hidden { display:none!important; }
+    @media (max-width:360px) { .total{font-size:62px} h1{font-size:21px} }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>Мій виробіток</h1><div class="date" id="todayDate"></div></div>
+    <div class="pill">● Зберігається</div>
+  </header>
+
+  <section class="card">
+    <div class="total-label">Виготовлено сьогодні</div>
+    <div class="total" id="todayTotal">0</div>
+    <div class="grid">
+      <button class="add" data-add="5">+5</button>
+      <button class="add" data-add="10">+10</button>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <button class="minor" data-add="1">+1</button>
+      <button class="minor minus" data-add="-1">−1</button>
+    </div>
+    <div class="custom-row">
+      <input id="customAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Інша кількість">
+      <button class="custom-btn" id="customAdd">Додати</button>
+    </div>
+    <div class="actions">
+      <button class="finish" id="finishDay">Завершити день</button>
+      <button class="undo" id="undo">Скасувати дію</button>
+    </div>
+    <p class="note">Кожне натискання одразу зберігається. Після опівночі новий день починається автоматично, а попередній результат залишається в історії.</p>
+  </section>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="history">Історія</button>
+    <button class="tab" data-tab="stats">Статистика</button>
+  </div>
+
+  <section class="card" id="historyPanel">
+    <h2 class="section-title">Попередні дні</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <section class="card hidden" id="statsPanel">
+    <h2 class="section-title">Твоя статистика</h2>
+    <div class="stats">
+      <div class="stat"><strong id="weekTotal">0</strong><span>За останні 7 днів</span></div>
+      <div class="stat"><strong id="monthTotal">0</strong><span>За цей місяць</span></div>
+      <div class="stat"><strong id="monthDays">0</strong><span>Днів із записами цього місяця</span></div>
+      <div class="stat"><strong id="average">0</strong><span>У середньому за день із записами</span></div>
+    </div>
+  </section>
+  <p class="note">Дані зберігаються в цьому браузері на цьому iPhone. Не очищай дані Safari для цього сайту, щоб не втратити записи. Для надійної копії періодично експортуй резервну копію.</p>
+  <section style="display:flex;gap:9px;margin:12px 0">
+    <button class="minor" id="exportBtn" style="flex:1;min-height:48px;font-size:14px">Експорт копії</button>
+    <button class="minor" id="importBtn" style="flex:1;min-height:48px;font-size:14px">Відновити копію</button>
+    <input type="file" id="importFile" accept="application/json" class="hidden">
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const KEY = "my-vyrobitok-v1";
+  const $ = id => document.getElementById(id);
+  const localDate = (d = new Date()) => {
+    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+    return `${y}-${m}-${day}`;
+  };
+  const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); };
+  const fmt = s => parse(s).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
+  const shortFmt = s => parse(s).toLocaleDateString("uk-UA",{day:"numeric",month:"short"});
+  let data = load();
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {days:{}, activeDate:localDate(), log:[]}; }
+    catch { return {days:{}, activeDate:localDate(), log:[]}; }
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
+  function ensureToday() {
+    const today=localDate();
+    if (data.activeDate !== today) {
+      data.activeDate=today;
+      if (!data.days[today]) data.days[today]=0;
+      save();
+    }
+    if (!(today in data.days)) data.days[today]=0;
+  }
+  function current(){ return Number(data.days[localDate()]||0); }
+  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1700); }
+  function add(n) {
+    ensureToday();
+    const before=current(), after=before+n;
+    if(after<0){toast("Кількість не може бути меншою за 0");return;}
+    data.days[localDate()]=after;
+    data.log.push({date:localDate(),delta:n,time:new Date().toISOString()});
+    save(); render();
+    toast(n>0?`Додано ${n}`:`Віднято ${Math.abs(n)}`);
+  }
+  function render() {
+    ensureToday();
+    $("todayDate").textContent=fmt(localDate());
+    $("todayTotal").textContent=current();
+    const dates=Object.keys(data.days).filter(d=>d!==localDate() && Number(data.days[d])!==0).sort((a,b)=>b.localeCompare(a));
+    $("historyList").innerHTML=dates.length ? dates.map(d=>`<div class="history-row"><div><div class="history-date">${fmt(d)}</div><div class="history-sub">Збережений результат</div></div><div style="display:flex;align-items:center;gap:10px"><div class="history-count">${data.days[d]}</div><button class="small-btn" data-edit="${d}">Змінити</button></div></div>`).join("") : '<div class="empty">Поки немає попередніх днів.<br>Тут з’являтимуться твої результати.</div>';
+    const now=parse(localDate()), weekStart=new Date(now); weekStart.setDate(now.getDate()-6);
+    const weekDates=Object.keys(data.days).filter(d=>parse(d)>=weekStart && parse(d)<=now);
+    const monthPrefix=localDate().slice(0,7), monthDates=Object.keys(data.days).filter(d=>d.startsWith(monthPrefix));
+    const sum=arr=>arr.reduce((s,d)=>s+Number(data.days[d]||0),0);
+    $("weekTotal").textContent=sum(weekDates);
+    $("monthTotal").textContent=sum(monthDates);
+    const worked=monthDates.filter(d=>Number(data.days[d])>0);
+    $("monthDays").textContent=worked.length;
+    $("average").textContent=worked.length?Math.round(sum(worked)/worked.length):0;
+  }
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>add(Number(b.dataset.add))));
+  $("customAdd").addEventListener("click",()=>{const n=Number($("customAmount").value);if(!Number.isInteger(n)||n<=0){toast("Введи додатне ціле число");return;}add(n);$("customAmount").value="";});
+  $("customAmount").addEventListener("keydown",e=>{if(e.key==="Enter")$("customAdd").click();});
+  $("undo").addEventListener("click",()=>{
+    const last=[...data.log].reverse().find(x=>x.date===localDate());
+    if(!last){toast("Немає дії для скасування");return;}
+    data.days[localDate()]=Math.max(0,current()-last.delta);
+    data.log.splice(data.log.lastIndexOf(last),1);save();render();toast("Останню дію скасовано");
+  });
+  $("finishDay").addEventListener("click",()=>{save();toast(`День збережено: ${current()} деталей`);});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+    $("historyPanel").classList.toggle("hidden",b.dataset.tab!=="history");
+    $("statsPanel").classList.toggle("hidden",b.dataset.tab!=="stats");
+  }));
+  $("historyList").addEventListener("click",e=>{
+    const b=e.target.closest("[data-edit]");if(!b)return;
+    const d=b.dataset.edit, old=data.days[d], val=prompt(`Виправити підсумок за ${fmt(d)}:`,old);
+    if(val===null)return;
+    const n=Number(val);if(!Number.isInteger(n)||n<0){alert("Введи ціле число від 0.");return;}
+    data.days[d]=n;save();render();toast("Історію оновлено");
+  });
+  $("exportBtn").addEventListener("click",()=>{
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="miy-vyrobitok-backup.json";a.click();URL.revokeObjectURL(url);toast("Копію створено");
+  });
+  $("importBtn").addEventListener("click",()=>$("importFile").click());
+  $("importFile").addEventListener("change",async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const obj=JSON.parse(await f.text());if(!obj.days||typeof obj.days!=="object")throw 0;if(confirm("Замінити поточні записи даними з копії?")){data=obj;save();render();toast("Копію відновлено");}}
+    catch{alert("Не вдалося прочитати файл копії.");} e.target.value="";
+  });
+  render();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden){ensureToday();render();}});
+  if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
