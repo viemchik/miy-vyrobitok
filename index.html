@@ -1,206 +1,702 @@
+
 <!doctype html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Виробіток">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <title>Мій виробіток</title>
-  <style>
-    :root { color-scheme: dark; --bg:#0b1220; --panel:#151f30; --panel2:#202c40; --text:#f4f7fb; --muted:#9aa9bd; --green:#39c982; --red:#ff7373; --line:#2a3a50; }
-    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:linear-gradient(160deg,#101a2b,#080d17 70%); color:var(--text); min-height:100vh; padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom)); }
-    main { max-width:520px; margin:0 auto; }
-    header { display:flex; align-items:center; justify-content:space-between; padding:18px 2px 14px; }
-    h1 { font-size:23px; margin:0; letter-spacing:-.5px; }
-    .date { color:var(--muted); font-size:13px; margin-top:5px; }
-    .pill { font-size:12px; color:#a7f3ce; background:#153b30; padding:7px 10px; border-radius:999px; }
-    .card { background:rgba(21,31,48,.96); border:1px solid var(--line); border-radius:22px; padding:20px; margin:12px 0; box-shadow:0 12px 32px #0003; }
-    .total-label { text-align:center; color:var(--muted); font-size:14px; }
-    .total { text-align:center; font-size:72px; line-height:1.1; font-weight:750; letter-spacing:-3px; margin:8px 0 18px; font-variant-numeric:tabular-nums; }
-    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    button { border:0; border-radius:16px; min-height:68px; color:var(--text); font:inherit; font-weight:700; cursor:pointer; touch-action:manipulation; }
-    button:active { transform:scale(.98); filter:brightness(1.12); }
-    .add { background:#174d3a; border:1px solid #267957; font-size:25px; }
-    .minor { background:var(--panel2); border:1px solid #34465f; font-size:20px; min-height:58px; }
-    .minus { color:#ffb2b2; }
-    .custom-row { display:flex; gap:9px; margin-top:10px; }
-    input { min-width:0; flex:1; background:#0e1726; border:1px solid #34465f; border-radius:14px; color:var(--text); padding:0 14px; font:inherit; font-size:17px; }
-    .custom-btn { background:#256c4d; min-width:112px; min-height:54px; }
-    .section-title { font-size:16px; font-weight:700; margin:0 0 13px; }
-    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-    .stat { background:var(--panel2); border-radius:14px; padding:13px; }
-    .stat strong { display:block; font-size:23px; font-variant-numeric:tabular-nums; }
-    .stat span { color:var(--muted); font-size:12px; }
-    .actions { display:flex; gap:9px; margin-top:14px; }
-    .actions button { min-height:48px; font-size:14px; flex:1; }
-    .finish { background:#25354b; border:1px solid #405571; }
-    .undo { background:transparent; border:1px solid #405571; color:var(--muted); }
-    .tabs { display:flex; gap:8px; margin:14px 0; }
-    .tab { min-height:43px; flex:1; background:transparent; border:1px solid var(--line); color:var(--muted); font-size:14px; }
-    .tab.active { background:#20334a; color:var(--text); border-color:#52708f; }
-    .history-row { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
-    .history-row:last-child { border-bottom:0; }
-    .history-date { font-weight:600; }
-    .history-sub { color:var(--muted); font-size:12px; margin-top:3px; }
-    .history-count { font-weight:750; font-size:20px; font-variant-numeric:tabular-nums; }
-    .small-btn { min-height:36px; padding:0 11px; background:#27364a; font-size:12px; border-radius:10px; }
-    .empty { color:var(--muted); text-align:center; padding:20px 4px; font-size:14px; }
-    .note { color:var(--muted); font-size:12px; line-height:1.45; margin:12px 3px 0; }
-    .toast { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); background:#e8fff3; color:#103b29; padding:11px 16px; border-radius:999px; font-size:13px; font-weight:700; opacity:0; pointer-events:none; transition:opacity .2s; white-space:nowrap; }
-    .toast.show { opacity:1; }
-    .hidden { display:none!important; }
-    @media (max-width:360px) { .total{font-size:62px} h1{font-size:21px} }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Виробіток">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Мій виробіток</title>
+<style>
+:root{
+ color-scheme:dark;
+ --bg:#090d0b;--panel:#121916;--line:#26352d;
+ --text:#f1f7f2;--muted:#91a198;--green:#52e58a;
+ --green2:#20bd65;--red:#ff7777;--radius:23px
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:radial-gradient(ellipse at 50% -15%,#183023 0,transparent 48%),var(--bg);
+ color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;padding-bottom:calc(94px + env(safe-area-inset-bottom))
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit;border:0}
+.app{max-width:560px;margin:auto;padding:calc(15px + env(safe-area-inset-top)) 17px 25px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 22px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.5px}
+.brand span{color:var(--green)}
+.date{font-size:13px;color:var(--muted);margin-top:5px;text-transform:capitalize}
+.pill{font-size:12px;color:var(--green);background:#173322;padding:8px 11px;border-radius:30px}
+.page{display:none}
+.page.active{display:block}
+.eyebrow{color:var(--muted);font-size:13px;margin:0 0 9px}
+h1{font-size:27px;letter-spacing:-.8px;margin:0 0 5px}
+h2{font-size:18px;margin:0 0 14px}
+.card{
+ background:linear-gradient(145deg,#16211b,#101713);
+ border:1px solid var(--line);border-radius:var(--radius);
+ padding:19px;margin:14px 0;box-shadow:0 10px 30px #0002
+}
+.counter-card{text-align:center;padding:25px 19px 20px}
+.total{font-size:76px;line-height:1.05;font-weight:800;letter-spacing:-4px;margin:12px 0 5px;font-variant-numeric:tabular-nums}
+.total-label{color:var(--muted);font-size:14px}
+.progress{height:6px;border-radius:8px;background:#25332b;margin:21px 0 5px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:8px;width:0;transition:width .25s}
+.target-note{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0 12px}
+.quick button{background:linear-gradient(135deg,#39d878,#1ca85b);color:#06160c;font-weight:800;font-size:23px;border-radius:17px;padding:19px 10px;box-shadow:0 6px 20px #1ac46622}
+.quick button:active,.minor button:active,.bottom-nav button:active{transform:scale(.98)}
+.minor{display:flex;gap:10px}
+.minor button{flex:1;background:#202c25;border:1px solid #314239;border-radius:13px;padding:12px;font-weight:700}
+.custom{display:flex;gap:9px;margin-top:12px}
+.custom input{min-width:0;flex:1;background:#0b110e;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none}
+.custom button,.primary{background:var(--green);color:#07140b;border-radius:13px;padding:0 17px;font-weight:800}
+.last{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px;margin-top:17px;padding-top:14px;border-top:1px solid var(--line)}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions button{flex:1;background:transparent;color:var(--muted);padding:10px;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 2px 12px}
+.segment{display:flex;background:#111914;border:1px solid var(--line);border-radius:13px;padding:4px;gap:3px}
+.segment button{flex:1;background:transparent;color:var(--muted);border-radius:9px;padding:9px 7px;font-size:13px}
+.segment button.selected{background:#25352b;color:var(--green);font-weight:700}
+.month-head{display:flex;justify-content:space-between;align-items:center;margin:17px 2px}
+.month-head strong{text-transform:capitalize}
+.month-head button{background:#1b2820;border-radius:10px;width:38px;height:36px;color:var(--green);font-size:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.weekday{text-align:center;color:var(--muted);font-size:11px;padding:7px 0}
+.day{min-height:53px;border-radius:12px;background:#131c17;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px}
+.day .qty{font-size:10px;color:var(--green);font-weight:700}
+.day.empty{background:transparent}
+.day.selected{border-color:var(--green);background:#1b3023}
+.day.today{box-shadow:inset 0 0 0 1px #53675a}
+.day.future{opacity:.3}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#151f19;border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:8px;letter-spacing:-.5px}
+.chart{display:flex;align-items:end;gap:7px;height:150px;padding:15px 3px 0;border-bottom:1px solid var(--line)}
+.bar-wrap{height:100%;flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:7px;min-width:0}
+.bar{width:min(100%,28px);min-height:3px;background:linear-gradient(180deg,#65ee9b,#1ca75a);border-radius:7px 7px 3px 3px}
+.bar-label{font-size:10px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row-item{display:flex;justify-content:space-between;align-items:center;background:#151f19;border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+.row-item .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.delta{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.setting{width:100%;text-align:left;background:#151f19;border:1px solid var(--line);border-radius:15px;padding:15px;margin:5px 0}
+.setting strong{display:block}
+.setting small{display:block;color:var(--muted);margin-top:5px}
+.primary-wide{width:100%;padding:15px;border-radius:14px;background:var(--green);color:#07140b;font-weight:800;margin:7px 0}
+.danger{color:var(--red)!important}
+.muted{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:14px}
+.bottom-nav{
+ position:fixed;z-index:5;bottom:0;left:0;right:0;
+ padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+ background:#0c120fef;backdrop-filter:blur(18px);
+ border-top:1px solid #26352d;display:grid;grid-template-columns:repeat(4,1fr);
+ max-width:560px;margin:auto
+}
+.bottom-nav button{background:transparent;color:#829188;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;font-size:10px}
+.bottom-nav button b{font-size:20px;font-weight:500}
+.bottom-nav button.active{color:var(--green)}
+.toast{position:fixed;bottom:calc(90px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#26372c;color:#eaffef;padding:11px 16px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;z-index:9}
+.toast.show{opacity:1}
+input[type=file]{display:none}
+@media(min-width:600px){
+ body{padding-bottom:0}
+ .bottom-nav{bottom:15px;border:1px solid var(--line);border-radius:20px;left:50%;transform:translateX(-50%);width:calc(100% - 30px)}
+ .app{padding-bottom:110px}
+}
+</style>
 </head>
 <body>
-<main>
-  <header>
-    <div><h1>Мій виробіток</h1><div class="date" id="todayDate"></div></div>
-    <div class="pill">● Зберігається</div>
-  </header>
+<div class="app">
+<header>
+ <div>
+  <div class="brand">Мій <span>виробіток</span></div>
+  <div class="date" id="todayLabel"></div>
+ </div>
+ <div class="pill" id="statusPill">● Збережено</div>
+</header>
 
-  <section class="card">
-    <div class="total-label">Виготовлено сьогодні</div>
-    <div class="total" id="todayTotal">0</div>
-    <div class="grid">
-      <button class="add" data-add="5">+5</button>
-      <button class="add" data-add="10">+10</button>
-    </div>
-    <div class="grid" style="margin-top:10px">
-      <button class="minor" data-add="1">+1</button>
-      <button class="minor minus" data-add="-1">−1</button>
-    </div>
-    <div class="custom-row">
-      <input id="customAmount" type="number" inputmode="numeric" min="1" step="1" placeholder="Інша кількість">
-      <button class="custom-btn" id="customAdd">Додати</button>
-    </div>
-    <div class="actions">
-      <button class="finish" id="finishDay">Завершити день</button>
-      <button class="undo" id="undo">Скасувати дію</button>
-    </div>
-    <p class="note">Кожне натискання одразу зберігається. Після опівночі новий день починається автоматично, а попередній результат залишається в історії.</p>
-  </section>
-
-  <div class="tabs">
-    <button class="tab active" data-tab="history">Історія</button>
-    <button class="tab" data-tab="stats">Статистика</button>
+<section class="page active" id="page-counter">
+ <p class="eyebrow">Сьогоднішній результат</p>
+ <h1>Твій темп роботи</h1>
+ <div class="card counter-card">
+  <div class="total" id="todayTotal">0</div>
+  <div class="total-label">деталей виготовлено</div>
+  <div class="progress"><i id="progressFill"></i></div>
+  <div class="target-note"><span>Мета: 50 деталей</span><span id="progressText">0%</span></div>
+  <div class="quick">
+   <button data-add="5">+5</button>
+   <button data-add="10">+10</button>
   </div>
+  <div class="minor">
+   <button data-add="1">+1</button>
+   <button data-add="-1">−1</button>
+  </div>
+  <div class="custom">
+   <input id="customAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Інша кількість">
+   <button id="customAdd">Додати</button>
+  </div>
+  <div class="last"><span>Остання дія</span><strong id="lastAction">Поки немає</strong></div>
+  <div class="actions">
+   <button id="undoBtn">↶ Скасувати дію</button>
+   <button id="finishBtn">Завершити день</button>
+  </div>
+ </div>
+ <div class="card">
+  <h2>Коротко за сьогодні</h2>
+  <div class="stat-grid">
+   <div class="stat"><small>Дій за день</small><strong id="actionCount">0</strong></div>
+   <div class="stat"><small>До мети</small><strong id="toGoal">50</strong></div>
+  </div>
+ </div>
+</section>
 
-  <section class="card" id="historyPanel">
-    <h2 class="section-title">Попередні дні</h2>
-    <div id="historyList"></div>
-  </section>
+<section class="page" id="page-history">
+ <p class="eyebrow">Твій робочий щоденник</p>
+ <h1>Історія</h1>
+ <div class="month-head">
+  <button id="prevMonth">‹</button>
+  <strong id="monthTitle"></strong>
+  <button id="nextMonth">›</button>
+ </div>
+ <div class="calendar" id="calendar"></div>
+ <div class="section-head">
+  <div>
+   <p class="eyebrow" id="selectedDateLabel">Обраний день</p>
+   <h2 id="selectedDayTotal">0 деталей</h2>
+  </div>
+  <span class="pill" id="selectedDayActions">0 дій</span>
+ </div>
+ <div class="list" id="dayLog"></div>
+</section>
 
-  <section class="card hidden" id="statsPanel">
-    <h2 class="section-title">Твоя статистика</h2>
-    <div class="stats">
-      <div class="stat"><strong id="weekTotal">0</strong><span>За останні 7 днів</span></div>
-      <div class="stat"><strong id="monthTotal">0</strong><span>За цей місяць</span></div>
-      <div class="stat"><strong id="monthDays">0</strong><span>Днів із записами цього місяця</span></div>
-      <div class="stat"><strong id="average">0</strong><span>У середньому за день із записами</span></div>
-    </div>
-  </section>
-  <p class="note">Дані зберігаються в цьому браузері на цьому iPhone. Не очищай дані Safari для цього сайту, щоб не втратити записи. Для надійної копії періодично експортуй резервну копію.</p>
-  <section style="display:flex;gap:9px;margin:12px 0">
-    <button class="minor" id="exportBtn" style="flex:1;min-height:48px;font-size:14px">Експорт копії</button>
-    <button class="minor" id="importBtn" style="flex:1;min-height:48px;font-size:14px">Відновити копію</button>
-    <input type="file" id="importFile" accept="application/json" class="hidden">
-  </section>
-</main>
+<section class="page" id="page-stats">
+ <p class="eyebrow">Цифри та прогрес</p>
+ <h1>Статистика</h1>
+ <div class="segment" style="margin-top:17px">
+  <button class="selected" data-stats="week">Тиждень</button>
+  <button data-stats="month">Місяць</button>
+ </div>
+ <div class="stat-grid" style="margin-top:14px">
+  <div class="stat"><small>Усього деталей</small><strong id="statTotal">0</strong></div>
+  <div class="stat"><small>Середнє за день</small><strong id="statAvg">0</strong></div>
+  <div class="stat"><small>Найкращий день</small><strong id="statMax">0</strong></div>
+  <div class="stat"><small>Робочих днів</small><strong id="statDays">0</strong></div>
+ </div>
+ <div class="card">
+  <h2 id="chartTitle">Виробіток за тиждень</h2>
+  <div class="chart" id="chart"></div>
+ </div>
+ <div class="card">
+  <h2>Підсумок</h2>
+  <div class="row-item"><span class="muted">Найменший результат</span><strong id="statMin">0</strong></div>
+ </div>
+</section>
+
+<section class="page" id="page-settings">
+ <p class="eyebrow">Керування застосунком</p>
+ <h1>Налаштування</h1>
+ <div class="card">
+  <h2>Резервна копія</h2>
+  <p class="muted" style="font-size:13px;line-height:1.5">Збережи свої записи у файл або віднови їх на цьому чи іншому пристрої.</p>
+  <button class="primary-wide" id="exportBtn">Експортувати дані</button>
+  <button class="setting" id="importBtn"><strong>Імпортувати резервну копію</strong><small>Відновити дані з JSON-файлу</small></button>
+  <input type="file" id="importFile" accept=".json,application/json">
+ </div>
+ <div class="card">
+  <h2>Дані застосунку</h2>
+  <div class="row-item"><span class="muted">Днів із записами</span><strong id="savedDays">0</strong></div>
+  <div class="row-item" style="margin-top:8px"><span class="muted">Усього записаних дій</span><strong id="savedActions">0</strong></div>
+  <button class="setting danger" id="resetBtn" style="margin-top:13px"><strong>Скинути всі дані</strong><small>Незворотно видалити історію та статистику</small></button>
+ </div>
+ <div class="card">
+  <h2>Про застосунок</h2>
+  <p class="muted" style="font-size:13px;line-height:1.6;margin:0">Мій виробіток · версія 2.0<br>Дані зберігаються локально на цьому пристрої. Для надійності регулярно створюй резервну копію.</p>
+ </div>
+</section>
+</div>
+
+<nav class="bottom-nav">
+ <button class="active" data-page="counter"><b>＋</b>Лічильник</button>
+ <button data-page="history"><b>▦</b>Історія</button>
+ <button data-page="stats"><b>▥</b>Статистика</button>
+ <button data-page="settings"><b>⚙</b>Налаштування</button>
+</nav>
 <div class="toast" id="toast"></div>
+
 <script>
 (() => {
-  const KEY = "my-vyrobitok-v1";
-  const $ = id => document.getElementById(id);
-  const localDate = (d = new Date()) => {
-    const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
-    return `${y}-${m}-${day}`;
-  };
-  const parse = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d,12); };
-  const fmt = s => parse(s).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
-  const shortFmt = s => parse(s).toLocaleDateString("uk-UA",{day:"numeric",month:"short"});
-  let data = load();
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {days:{}, activeDate:localDate(), log:[]}; }
-    catch { return {days:{}, activeDate:localDate(), log:[]}; }
+"use strict";
+
+const STORAGE_KEY = "my-vyrobitok-v1";
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseDate = key => {
+ const [y,m,d] = key.split("-").map(Number);
+ return new Date(y,m-1,d);
+};
+const localDate = () => dateKey(new Date());
+const fmtDate = key => parseDate(key).toLocaleDateString("uk-UA",{day:"numeric",month:"long",year:"numeric"});
+const safeNumber = v => Number.isFinite(Number(v)) ? Math.trunc(Number(v)) : 0;
+
+let data;
+let selectedDate = localDate();
+let shownMonth = new Date();
+let statsPeriod = "week";
+let toastTimer;
+
+function freshData(){
+ return {days:{},activeDate:localDate(),log:[]};
+}
+
+function load(){
+ try{
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if(!raw) return freshData();
+  const parsed = JSON.parse(raw);
+  if(!parsed || typeof parsed !== "object") return freshData();
+
+  const result = freshData();
+  if(parsed.days && typeof parsed.days === "object") result.days = parsed.days;
+  if(Array.isArray(parsed.log)) result.log = parsed.log.filter(x => x && typeof x.date === "string");
+  result.activeDate = typeof parsed.activeDate === "string" ? parsed.activeDate : localDate();
+
+  for(const [k,v] of Object.entries(result.days)){
+   result.days[k] = Math.max(0,safeNumber(v));
   }
-  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
-  function ensureToday() {
-    const today=localDate();
-    if (data.activeDate !== today) {
-      data.activeDate=today;
-      if (!data.days[today]) data.days[today]=0;
-      save();
-    }
-    if (!(today in data.days)) data.days[today]=0;
+  return result;
+ }catch(e){
+  return freshData();
+ }
+}
+
+function save(){
+ try{
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+  $("statusPill").textContent = "● Збережено";
+ }catch(e){
+  $("statusPill").textContent = "Помилка збереження";
+  notify("Не вдалося зберегти дані");
+ }
+}
+
+function ensureToday(){
+ const today = localDate();
+ if(data.activeDate !== today){
+  data.activeDate = today;
+  if(!(today in data.days)) data.days[today] = 0;
+  save();
+ }
+ if(!(today in data.days)){
+  data.days[today] = 0;
+  save();
+ }
+}
+
+function total(key){
+ return safeNumber(data.days[key] || 0);
+}
+
+function todayLog(){
+ return data.log.filter(x => x.date === localDate());
+}
+
+function notify(msg){
+ const t = $("toast");
+ t.textContent = msg;
+ t.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer = setTimeout(() => t.classList.remove("show"),1900);
+}
+
+function change(delta){
+ delta = safeNumber(delta);
+ if(!delta) return;
+
+ const key = localDate();
+ const old = total(key);
+ const next = Math.max(0,old+delta);
+ const actual = next-old;
+
+ if(!actual){
+  notify("Лічильник уже на нулі");
+  return;
+ }
+
+ data.days[key] = next;
+ data.log.push({date:key,delta:actual,time:new Date().toISOString()});
+ save();
+ render();
+ notify(actual>0 ? `Додано ${actual}` : `Віднято ${Math.abs(actual)}`);
+}
+
+function undo(){
+ const key = localDate();
+ const idx = data.log.map((x,i)=>({x,i})).filter(o=>o.x.date===key).pop()?.i;
+
+ if(idx === undefined){
+  notify("Немає дії для скасування");
+  return;
+ }
+
+ const item = data.log.splice(idx,1)[0];
+ data.days[key] = Math.max(0,total(key)-safeNumber(item.delta));
+ save();
+ render();
+ notify("Останню дію скасовано");
+}
+
+function switchPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+
+ if(name==="history") renderHistory();
+ if(name==="stats") renderStats();
+ if(name==="settings") renderSettings();
+}
+
+function renderCounter(){
+ const key = localDate();
+ const n = total(key);
+ const logs = todayLog();
+
+ $("todayLabel").textContent = new Date().toLocaleDateString("uk-UA",{weekday:"long",day:"numeric",month:"long"});
+ $("todayTotal").textContent = n.toLocaleString("uk-UA");
+
+ const pct = Math.min(100,Math.round(n/50*100));
+ $("progressFill").style.width = pct+"%";
+ $("progressText").textContent = pct+"%";
+
+ const last = logs[logs.length-1];
+ $("lastAction").textContent = last
+  ? `${last.delta>0?"+":""}${last.delta} · ${new Date(last.time).toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"})}`
+  : "Поки немає";
+
+ $("actionCount").textContent = logs.length;
+ $("toGoal").textContent = Math.max(0,50-n);
+}
+
+function renderHistory(){
+ $("monthTitle").textContent = shownMonth.toLocaleDateString("uk-UA",{month:"long",year:"numeric"});
+
+ const cal = $("calendar");
+ cal.innerHTML = "";
+
+ ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"].forEach(x=>{
+  const el = document.createElement("div");
+  el.className = "weekday";
+  el.textContent = x;
+  cal.append(el);
+ });
+
+ const first = new Date(shownMonth.getFullYear(),shownMonth.getMonth(),1);
+ const offset = (first.getDay()+6)%7;
+ const days = new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,0).getDate();
+
+ for(let i=0;i<offset;i++){
+  const e = document.createElement("div");
+  e.className = "day empty";
+  cal.append(e);
+ }
+
+ for(let d=1;d<=days;d++){
+  const key = dateKey(new Date(shownMonth.getFullYear(),shownMonth.getMonth(),d));
+  const value = total(key);
+  const el = document.createElement("button");
+
+  el.className = "day"
+   +(key===selectedDate?" selected":"")
+   +(key===localDate()?" today":"")
+   +(key>localDate()?" future":"");
+
+  el.innerHTML = `<span>${d}</span>${value?`<span class="qty">${value}</span>`:""}`;
+  el.disabled = key>localDate();
+  el.addEventListener("click",()=>{
+   selectedDate = key;
+   renderHistory();
+  });
+  cal.append(el);
+ }
+
+ const logs = data.log
+  .filter(x=>x.date===selectedDate)
+  .sort((a,b)=>new Date(b.time)-new Date(a.time));
+
+ $("selectedDateLabel").textContent = fmtDate(selectedDate);
+ $("selectedDayTotal").textContent = `${total(selectedDate)} деталей`;
+ $("selectedDayActions").textContent = `${logs.length} дій`;
+
+ const list = $("dayLog");
+ list.innerHTML = "";
+
+ if(!logs.length){
+  const e = document.createElement("div");
+  e.className = "empty";
+  e.textContent = total(selectedDate)
+   ? "Для цього дня немає журналу окремих дій. Можливо, загальний результат був перенесений зі старої версії."
+   : "За цей день записів поки немає.";
+  list.append(e);
+ }else{
+  logs.forEach(x=>{
+   const row = document.createElement("div");
+   row.className = "row-item";
+   const time = new Date(x.time);
+   row.innerHTML = `<div><strong>${x.delta>0?"Додано":"Віднято"}</strong><div class="sub">${Number.isNaN(time.getTime())?"":time.toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}</div></div><div class="delta">${x.delta>0?"+":""}${x.delta}</div>`;
+   list.append(row);
+  });
+ }
+}
+
+function rangeKeys(period){
+ const now = parseDate(localDate());
+ const keys = [];
+
+ if(period==="week"){
+  const monday = new Date(now);
+  monday.setDate(now.getDate()-((now.getDay()+6)%7));
+
+  for(let i=0;i<7;i++){
+   const d = new Date(monday);
+   d.setDate(monday.getDate()+i);
+   if(d<=now) keys.push(dateKey(d));
   }
-  function current(){ return Number(data.days[localDate()]||0); }
-  function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1700); }
-  function add(n) {
-    ensureToday();
-    const before=current(), after=before+n;
-    if(after<0){toast("Кількість не може бути меншою за 0");return;}
-    data.days[localDate()]=after;
-    data.log.push({date:localDate(),delta:n,time:new Date().toISOString()});
-    save(); render();
-    toast(n>0?`Додано ${n}`:`Віднято ${Math.abs(n)}`);
+ }else{
+  const count = now.getDate();
+  for(let i=1;i<=count;i++){
+   keys.push(dateKey(new Date(now.getFullYear(),now.getMonth(),i)));
   }
-  function render() {
-    ensureToday();
-    $("todayDate").textContent=fmt(localDate());
-    $("todayTotal").textContent=current();
-    const dates=Object.keys(data.days).filter(d=>d!==localDate() && Number(data.days[d])!==0).sort((a,b)=>b.localeCompare(a));
-    $("historyList").innerHTML=dates.length ? dates.map(d=>`<div class="history-row"><div><div class="history-date">${fmt(d)}</div><div class="history-sub">Збережений результат</div></div><div style="display:flex;align-items:center;gap:10px"><div class="history-count">${data.days[d]}</div><button class="small-btn" data-edit="${d}">Змінити</button></div></div>`).join("") : '<div class="empty">Поки немає попередніх днів.<br>Тут з’являтимуться твої результати.</div>';
-    const now=parse(localDate()), weekStart=new Date(now); weekStart.setDate(now.getDate()-6);
-    const weekDates=Object.keys(data.days).filter(d=>parse(d)>=weekStart && parse(d)<=now);
-    const monthPrefix=localDate().slice(0,7), monthDates=Object.keys(data.days).filter(d=>d.startsWith(monthPrefix));
-    const sum=arr=>arr.reduce((s,d)=>s+Number(data.days[d]||0),0);
-    $("weekTotal").textContent=sum(weekDates);
-    $("monthTotal").textContent=sum(monthDates);
-    const worked=monthDates.filter(d=>Number(data.days[d])>0);
-    $("monthDays").textContent=worked.length;
-    $("average").textContent=worked.length?Math.round(sum(worked)/worked.length):0;
+ }
+ return keys;
+}
+
+function renderStats(){
+ const keys = rangeKeys(statsPeriod);
+ const vals = keys.map(k=>total(k));
+ const sum = vals.reduce((a,b)=>a+b,0);
+ const worked = vals.filter(v=>v>0);
+ const max = worked.length ? Math.max(...worked) : 0;
+ const min = worked.length ? Math.min(...worked) : 0;
+
+ $("statTotal").textContent = sum;
+ $("statAvg").textContent = worked.length ? (sum/worked.length).toFixed(1).replace(".",",") : "0";
+ $("statMax").textContent = max;
+ $("statDays").textContent = worked.length;
+ $("statMin").textContent = min;
+ $("chartTitle").textContent = statsPeriod==="week" ? "Виробіток за тиждень" : "Виробіток за місяць";
+
+ const chart = $("chart");
+ chart.innerHTML = "";
+ const maxVal = Math.max(1,...vals);
+
+ keys.forEach((k,i)=>{
+  const wrap = document.createElement("div");
+  wrap.className = "bar-wrap";
+
+  const bar = document.createElement("div");
+  bar.className = "bar";
+  bar.style.height = (vals[i] ? Math.max(4,vals[i]/maxVal*100) : 2)+"%";
+  bar.title = `${fmtDate(k)}: ${vals[i]}`;
+
+  const label = document.createElement("span");
+  label.className = "bar-label";
+
+  const day = parseDate(k).getDay();
+  label.textContent = statsPeriod==="week"
+   ? ["Пн","Вт","Ср","Чт","Пт","Сб","Нд"][day===0?6:day-1]
+   : String(parseDate(k).getDate());
+
+  wrap.append(bar,label);
+  chart.append(wrap);
+ });
+
+ document.querySelectorAll("[data-stats]").forEach(b=>{
+  b.classList.toggle("selected",b.dataset.stats===statsPeriod);
+ });
+}
+
+function renderSettings(){
+ $("savedDays").textContent = Object.keys(data.days).length;
+ $("savedActions").textContent = data.log.length;
+}
+
+function render(){
+ ensureToday();
+ renderCounter();
+
+ if($("page-history").classList.contains("active")) renderHistory();
+ if($("page-stats").classList.contains("active")) renderStats();
+ if($("page-settings").classList.contains("active")) renderSettings();
+}
+
+function exportData(){
+ const blob = new Blob([
+  JSON.stringify({
+   app:"Мій виробіток",
+   version:2,
+   exportedAt:new Date().toISOString(),
+   data
+  },null,2)
+ ],{type:"application/json"});
+
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = `miy-vyrobitok-${localDate()}.json`;
+ document.body.append(a);
+ a.click();
+ a.remove();
+ URL.revokeObjectURL(url);
+ notify("Резервну копію створено");
+}
+
+function importData(file){
+ const reader = new FileReader();
+
+ reader.onload = ()=>{
+  try{
+   const parsed = JSON.parse(reader.result);
+   const incoming = parsed.data || parsed;
+
+   if(!incoming.days || typeof incoming.days!=="object" || !Array.isArray(incoming.log)){
+    throw new Error("bad backup");
+   }
+
+   if(!confirm("Замінити поточні дані даними з резервної копії? Рекомендуємо спочатку експортувати поточні записи.")) return;
+
+   data = {days:{},activeDate:localDate(),log:[]};
+
+   for(const [k,v] of Object.entries(incoming.days)){
+    data.days[k] = Math.max(0,safeNumber(v));
+   }
+
+   data.log = incoming.log.filter(x=>
+    x && typeof x.date==="string" && Number.isFinite(Number(x.delta))
+   );
+
+   data.activeDate = typeof incoming.activeDate==="string"
+    ? incoming.activeDate
+    : localDate();
+
+   ensureToday();
+   save();
+   render();
+   notify("Дані відновлено");
+
+  }catch(e){
+   alert("Не вдалося прочитати файл. Перевір, чи це резервна копія застосунку.");
   }
-  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>add(Number(b.dataset.add))));
-  $("customAdd").addEventListener("click",()=>{const n=Number($("customAmount").value);if(!Number.isInteger(n)||n<=0){toast("Введи додатне ціле число");return;}add(n);$("customAmount").value="";});
-  $("customAmount").addEventListener("keydown",e=>{if(e.key==="Enter")$("customAdd").click();});
-  $("undo").addEventListener("click",()=>{
-    const last=[...data.log].reverse().find(x=>x.date===localDate());
-    if(!last){toast("Немає дії для скасування");return;}
-    data.days[localDate()]=Math.max(0,current()-last.delta);
-    data.log.splice(data.log.lastIndexOf(last),1);save();render();toast("Останню дію скасовано");
-  });
-  $("finishDay").addEventListener("click",()=>{save();toast(`День збережено: ${current()} деталей`);});
-  document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{
-    document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
-    $("historyPanel").classList.toggle("hidden",b.dataset.tab!=="history");
-    $("statsPanel").classList.toggle("hidden",b.dataset.tab!=="stats");
-  }));
-  $("historyList").addEventListener("click",e=>{
-    const b=e.target.closest("[data-edit]");if(!b)return;
-    const d=b.dataset.edit, old=data.days[d], val=prompt(`Виправити підсумок за ${fmt(d)}:`,old);
-    if(val===null)return;
-    const n=Number(val);if(!Number.isInteger(n)||n<0){alert("Введи ціле число від 0.");return;}
-    data.days[d]=n;save();render();toast("Історію оновлено");
-  });
-  $("exportBtn").addEventListener("click",()=>{
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="miy-vyrobitok-backup.json";a.click();URL.revokeObjectURL(url);toast("Копію створено");
-  });
-  $("importBtn").addEventListener("click",()=>$("importFile").click());
-  $("importFile").addEventListener("change",async e=>{
-    const f=e.target.files[0];if(!f)return;
-    try{const obj=JSON.parse(await f.text());if(!obj.days||typeof obj.days!=="object")throw 0;if(confirm("Замінити поточні записи даними з копії?")){data=obj;save();render();toast("Копію відновлено");}}
-    catch{alert("Не вдалося прочитати файл копії.");} e.target.value="";
-  });
+ };
+
+ reader.readAsText(file);
+}
+
+// Кнопки лічильника
+document.querySelectorAll("[data-add]").forEach(b=>{
+ b.addEventListener("click",()=>change(Number(b.dataset.add)));
+});
+
+$("customAdd").addEventListener("click",()=>{
+ const n = safeNumber($("customAmount").value);
+ if(n>0){
+  change(n);
+  $("customAmount").value = "";
+ }else{
+  notify("Введи кількість більше нуля");
+ }
+});
+
+$("customAmount").addEventListener("keydown",e=>{
+ if(e.key==="Enter") $("customAdd").click();
+});
+
+$("undoBtn").addEventListener("click",undo);
+
+$("finishBtn").addEventListener("click",()=>{
+ notify(`За сьогодні: ${total(localDate())} деталей`);
+});
+
+// Навігація
+document.querySelectorAll(".bottom-nav button").forEach(b=>{
+ b.addEventListener("click",()=>switchPage(b.dataset.page));
+});
+
+// Календар
+$("prevMonth").addEventListener("click",()=>{
+ shownMonth = new Date(shownMonth.getFullYear(),shownMonth.getMonth()-1,1);
+ renderHistory();
+});
+
+$("nextMonth").addEventListener("click",()=>{
+ const next = new Date(shownMonth.getFullYear(),shownMonth.getMonth()+1,1);
+ if(next<=new Date(new Date().getFullYear(),new Date().getMonth(),1)){
+  shownMonth = next;
+  renderHistory();
+ }
+});
+
+// Період статистики
+document.querySelectorAll("[data-stats]").forEach(b=>{
+ b.addEventListener("click",()=>{
+  statsPeriod = b.dataset.stats;
+  renderStats();
+ });
+});
+
+// Резервні копії
+$("exportBtn").addEventListener("click",exportData);
+$("importBtn").addEventListener("click",()=>$("importFile").click());
+
+$("importFile").addEventListener("change",e=>{
+ if(e.target.files[0]) importData(e.target.files[0]);
+ e.target.value = "";
+});
+
+// Скидання даних із подвійним підтвердженням
+$("resetBtn").addEventListener("click",()=>{
+ if(confirm("Точно видалити ВСІ дані? Цю дію неможливо скасувати. Спочатку зроби резервну копію.")){
+  if(confirm("Останнє підтвердження: видалити всю історію?")){
+   data = freshData();
+   save();
+   render();
+   notify("Дані очищено");
+  }
+ }
+});
+
+// Перевірка дати після повернення в застосунок
+document.addEventListener("visibilitychange",()=>{
+ if(!document.hidden){
+  ensureToday();
   render();
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden){ensureToday();render();}});
-  if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ }
+});
+
+// Перевірка опівночі, поки застосунок відкритий
+setInterval(()=>{
+ const before = data.activeDate;
+ ensureToday();
+ if(before!==data.activeDate) render();
+},15000);
+
+// Офлайн-режим
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
+}
+
+data = load();
+shownMonth = new Date();
+render();
+
 })();
 </script>
 </body>
